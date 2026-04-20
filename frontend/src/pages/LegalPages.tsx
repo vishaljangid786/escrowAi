@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui";
-import { Shield, BookOpen, Scale, Lock } from "lucide-react";
+import {  Scale, Lock } from "lucide-react";
 
 export function TermsPage() {
   return (

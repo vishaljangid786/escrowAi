@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useAuth, ClerkProvider, SignedIn, SignedOut, SignIn } from "@clerk/clerk-react";
-import { Provider, useSelector } from "react-redux";
+import { Provider } from "react-redux";
 import { store } from "./redux/store";
 import { dark } from "@clerk/themes";
 
@@ -10,7 +10,7 @@ import {
   RainbowKitProvider,
   darkTheme,
 } from "@rainbow-me/rainbowkit";
-import { WagmiProvider, createStorage, http } from "wagmi";
+import { WagmiProvider, http } from "wagmi";
 import { polygonAmoy } from "wagmi/chains";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { Dashboard } from "./pages/Dashboard";
@@ -28,7 +28,7 @@ import { AuthWatcher } from "./components/AuthWatcher";
 import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { TermsPage, PrivacyPage } from "./pages/LegalPages";
-import { AlertTriangle, ExternalLink, CheckSquare, Square } from "lucide-react";
+import { AlertTriangle, ExternalLink, CheckSquare } from "lucide-react";
 import { Button } from "./components/ui";
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { cn } from "./lib/utils";
@@ -110,7 +110,6 @@ function LoginPage() {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const [accepted, setAccepted] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
@@ -144,7 +143,7 @@ function LoginPage() {
               <div className="size-2.5 bg-green-500 rounded-full shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
               <span className="font-bold tracking-tight">Hire a Worker | Get a Client</span>
           </div>
-          <h1 className="text-center text-5xl leading-[68px] md:text-6xl md:leading-[70px] mt-4 font-black max-w-2xl bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+          <h1 className="text-center text-5xl leading-[68px] md:text-6xl md:leading-[70px] mt-4 font-black max-w-2xl bg-linear-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
               Let's Grow Your <br /> Business
           </h1>
           <p className="text-center text-base max-w-lg mt-4 text-muted-foreground font-medium">

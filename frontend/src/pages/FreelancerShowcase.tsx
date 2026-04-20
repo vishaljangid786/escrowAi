@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { postsApi } from '../lib/api';
 import { 
   Search, 
-  Tag, 
   ExternalLink, 
   Heart, 
   User,
@@ -10,7 +9,7 @@ import {
   Sparkles,
   ArrowRight
 } from 'lucide-react';
-import { Card, CardContent, Button } from '../components/ui';
+import { Card, CardContent } from '../components/ui';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
@@ -59,7 +58,7 @@ export function FreelancerShowcase() {
           <Sparkles className="w-3 h-3" />
           The Freelancer Showcase
         </motion.div>
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter bg-gradient-to-r from-foreground via-foreground/80 to-foreground/40 bg-clip-text text-transparent leading-tight">
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter bg-linear-to-r from-foreground via-foreground/80 to-foreground/40 bg-clip-text text-transparent leading-tight">
           Explore elite talent & <br/> <span className="text-primary">proven expertise.</span>
         </h1>
         <p className="text-muted-foreground text-lg sm:text-xl font-medium max-w-2xl mx-auto leading-relaxed opacity-80">
@@ -69,7 +68,7 @@ export function FreelancerShowcase() {
 
       {/* Search Bar Section */}
       <div className="max-w-3xl mx-auto relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-[2.5rem] blur opacity-25 group-focus-within:opacity-100 transition duration-500" />
+        <div className="absolute -inset-1 bg-linear-to-r from-primary/20 to-purple-500/20 rounded-[2.5rem] blur opacity-25 group-focus-within:opacity-100 transition duration-500" />
         <div className="relative flex items-center bg-card/40 backdrop-blur-xl border border-border/50 rounded-[2.5rem] p-2 pr-4 shadow-2xl focus-within:border-primary/50 transition-all duration-300">
           <div className="pl-6 text-muted-foreground">
             <Search className="w-5 h-5 opacity-50" />
@@ -130,10 +129,10 @@ function PostCard({ post, navigate }: { post: any, navigate: any }) {
   return (
     <Card 
       onClick={() => navigate(`/showcase/${post._id}`)}
-      className="group h-full flex flex-col overflow-hidden rounded-[2.5rem] border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/50 hover:bg-primary/[0.02] hover:-translate-y-2 transition-all duration-500 cursor-pointer shadow-xl hover:shadow-primary/10"
+      className="group h-full flex flex-col overflow-hidden rounded-[2.5rem] border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/50 hover:bg-primary/2 hover:-translate-y-2 transition-all duration-500 cursor-pointer shadow-xl hover:shadow-primary/10"
     >
       {/* Media Placeholder/Thumbnail */}
-      <div className="aspect-[16/10] bg-secondary/30 relative overflow-hidden">
+      <div className="aspect-16/10 bg-secondary/30 relative overflow-hidden">
         {post.mediaUrl ? (
           <img 
             src={post.mediaUrl} 

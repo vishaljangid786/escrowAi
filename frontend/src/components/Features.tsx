@@ -7,7 +7,6 @@ import {
     Wallet, 
     Sparkles, 
     Zap,
-    Link as LinkIcon,
     Terminal,
     Code2
 } from 'lucide-react';

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   ArrowRight,
   ShieldCheck,
@@ -8,20 +8,18 @@ import {
   Quote,
   Lock,
   Cpu,
-  Wallet,
   Link as LinkIcon,
   Activity,
   Database
 } from 'lucide-react';
 import { Button } from '../components/ui';
 import { useNavigate } from 'react-router-dom';
-import { motion, useSpring, useTransform, useScroll, useMotionValue } from 'framer-motion';
+import { motion, useSpring, useTransform, useScroll } from 'framer-motion';
 import { Faq } from '../components/Faq';
 import { Features } from '../components/Features';
 
 export function LandingPage() {
   const navigate = useNavigate();
-  const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Smooth mouse tracking for parallax
@@ -59,10 +57,6 @@ export function LandingPage() {
   }, [mouseX, mouseY, cursorX, cursorY]);
 
   // Derived parallax transforms
-  const blob1X = useTransform(mouseX, [-1, 1], [-150, 150]);
-  const blob1Y = useTransform(mouseY, [-1, 1], [-150, 150]);
-  const blob2X = useTransform(mouseX, [-1, 1], [150, -150]);
-  const blob2Y = useTransform(mouseY, [-1, 1], [150, -150]);
   const textX = useTransform(mouseX, [-1, 1], [-20, 20]);
   const textY = useTransform(mouseY, [-1, 1], [-20, 20]);
   const cardRotateX = useTransform(mouseY, [-1, 1], [5, -5]);
@@ -117,7 +111,7 @@ export function LandingPage() {
         {/* Floating Vertical Data Stream */}
         <motion.div
           style={{ x: streamX, opacity: useTransform(scrollY, [0, 500], [0.3, 0.1]) }}
-          className="absolute top-0 left-[15%] h-[200vh] w-px bg-gradient-to-b from-transparent via-primary/50 to-transparent hidden lg:block"
+          className="absolute top-0 left-[15%] h-[200vh] w-px bg-linear-to-b from-transparent via-primary/50 to-transparent hidden lg:block"
         >
           {[1, 2, 3, 4, 5].map(i => (
             <motion.div
@@ -157,7 +151,7 @@ export function LandingPage() {
               rotateY: useTransform(mouseX, [-1, 1], [-5, 5]),
               y: useTransform(mouseY, [-1, 1], [0, 50]),
             }}
-            className="absolute -bottom-[20%] left-[-50%] right-[-50%] h-[100%] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30 transform-style-3d"
+            className="absolute -bottom-[20%] left-[-50%] right-[-50%] h-full bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[40px_40px] mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30 transform-style-3d"
           />
         </div>
 
@@ -244,7 +238,7 @@ export function LandingPage() {
             className="text-5xl sm:text-7xl lg:text-9xl font-black tracking-tighter mb-8 leading-[1.05] drop-shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
           >
             Decentralized <br className="hidden sm:block" />
-            <span className="bg-gradient-to-br from-primary via-purple-400 to-indigo-600 bg-clip-text text-transparent filter drop-shadow-[0_0_40px_rgba(124,58,237,0.3)]">
+            <span className="bg-linear-to-br from-primary via-purple-400 to-indigo-600 bg-clip-text text-transparent filter drop-shadow-[0_0_40px_rgba(124,58,237,0.3)]">
               Escrow & Trust
             </span>
           </motion.h1>
@@ -264,7 +258,7 @@ export function LandingPage() {
           <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-75 group-hover:scale-110 transition-transform duration-700" />
 
           <div className="relative bg-card/30 backdrop-blur-3xl border border-white/10 rounded-[32px] p-2 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] overflow-hidden">
-            <div className="bg-gradient-to-br from-white/10 to-transparent p-8 rounded-[28px] relative overflow-hidden">
+            <div className="bg-linear-to-br from-white/10 to-transparent p-8 rounded-[28px] relative overflow-hidden">
               <div className="absolute -top-24 -left-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl" />
               <motion.p
                 className="text-lg sm:text-2xl text-muted-foreground max-w-3xl font-medium px-4 leading-relaxed relative z-10"
@@ -276,7 +270,7 @@ export function LandingPage() {
 
           <motion.div
             style={{ translateZ: 50 }}
-            className="absolute -top-6 -right-6 w-20 h-20 bg-primary rounded-2xl shadow-2xl flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-500 hidden sm:flex"
+            className="absolute -top-6 -right-6 w-20 h-20 bg-primary rounded-2xl shadow-2xl  items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-500 hidden sm:flex"
           >
             <ShieldCheck className="w-10 h-10 text-white" />
           </motion.div>
@@ -292,7 +286,7 @@ export function LandingPage() {
             onClick={() => navigate('/login')}
             className="h-16 px-10 rounded-2xl font-black uppercase tracking-widest text-sm shadow-[0_30px_60px_-15px_rgba(124,58,237,0.5)] hover:scale-105 hover:shadow-[0_40px_80px_-15px_rgba(124,58,237,0.6)] transition-all duration-500 w-full sm:w-auto gap-3 relative overflow-hidden group border border-primary/50"
           >
-            <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+            <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
             Launch App <ArrowRight className="w-5 h-5 relative z-10" />
           </Button>
           <Button
@@ -386,7 +380,7 @@ export function LandingPage() {
                 }}
                 className={`group p-10 rounded-[2.5rem] bg-card/40 backdrop-blur-xl border border-border/50 hover:border-primary/50 transition-all duration-500 text-left relative overflow-hidden transform-style-3d ${feature.colSpan}`}
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
+                <div className={`absolute inset-0 bg-linear-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
 
                 {/* Floating Background Icon with Depth */}
                 <motion.div
@@ -448,7 +442,7 @@ export function LandingPage() {
                   rotateY: cardRotateY,
                   translateZ: (i + 1) * 30
                 }}
-                className="p-8 rounded-[2rem] bg-secondary/20 border border-border/50 hover:bg-secondary/40 hover:border-primary/30 transition-all duration-300 text-left relative group transform-style-3d shadow-2xl"
+                className="p-8 rounded-4xl bg-secondary/20 border border-border/50 hover:bg-secondary/40 hover:border-primary/30 transition-all duration-300 text-left relative group transform-style-3d shadow-2xl"
               >
                 <Quote className="absolute top-6 right-6 w-12 h-12 text-primary/10 group-hover:text-primary/20 transition-colors" />
                 <div className="flex gap-1 mb-6">

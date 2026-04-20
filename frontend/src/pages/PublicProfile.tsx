@@ -3,24 +3,19 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { userApi, postsApi } from '../lib/api';
 import {
   User,
-  MapPin,
   Globe,
   Github,
   Linkedin,
-  Mail,
-  Calendar,
   ShieldCheck,
   Star,
-  Clock,
   Briefcase,
   Loader2,
   ArrowLeft,
-  ExternalLink,
   Heart,
   Sparkles
 } from 'lucide-react';
-import { Card, CardContent, Button } from '../components/ui';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Card, CardContent } from '../components/ui';
+import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 export function PublicProfile() {
@@ -76,10 +71,10 @@ export function PublicProfile() {
         {/* Sidebar: Identity & Stats */}
         <div className="lg:col-span-4 space-y-8">
           <Card className="rounded-[3rem] border-primary/20 bg-card/40 backdrop-blur-xl p-8 shadow-2xl overflow-hidden relative group">
-            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-br from-primary/20 to-purple-500/20 -z-10 group-hover:scale-110 transition-transform duration-700" />
+            <div className="absolute top-0 left-0 w-full h-32 bg-linear-to-br from-primary/20 to-purple-500/20 -z-10 group-hover:scale-110 transition-transform duration-700" />
 
             <div className="flex flex-col items-center text-center">
-              <div className="w-32 h-32 rounded-[2rem] bg-background border-4 border-primary/20 shadow-2xl flex items-center justify-center overflow-hidden mb-6 group-hover:rotate-3 transition-transform duration-500">
+              <div className="w-32 h-32 rounded-4xl bg-background border-4 border-primary/20 shadow-2xl flex items-center justify-center overflow-hidden mb-6 group-hover:rotate-3 transition-transform duration-500">
                 {profile.avatar ? (
                   <img src={profile.avatar} alt="" className="w-full h-full object-cover" />
                 ) : (

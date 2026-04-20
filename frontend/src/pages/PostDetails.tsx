@@ -13,7 +13,7 @@ import {
   Loader2,
   ChevronRight
 } from 'lucide-react';
-import { Button, Card, CardContent } from '../components/ui';
+import { Button, Card } from '../components/ui';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
